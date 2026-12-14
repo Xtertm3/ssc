@@ -1,4 +1,5 @@
 import '../components/OurTeam.css'
+import { FiUser } from 'react-icons/fi'
 
 const OurTeam = () => {
   const team = [
@@ -53,7 +54,7 @@ const OurTeam = () => {
                       e.target.nextSibling.style.display = 'flex'
                     }}
                   />
-                  <span className="placeholder-icon" style={{ display: 'none' }}>👤</span>
+                  <span className="placeholder-icon" style={{ display: 'none' }}><FiUser /></span>
                 </div>
                 <div className="team-member-info">
                   <h3 className="team-member-name">{member.name}</h3>

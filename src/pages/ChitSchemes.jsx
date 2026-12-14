@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import '../components/ChitSchemes.css'
+import { FiCalendar, FiCheck } from 'react-icons/fi'
 
 const ChitSchemes = () => {
   const navigate = useNavigate()
@@ -123,7 +124,7 @@ const ChitSchemes = () => {
                   <div className="term-header">
                     <h3 className="term-title">{scheme.term}</h3>
                     <div className="duration">
-                      <span className="duration-icon">📅</span>
+                      <span className="duration-icon"><FiCalendar /></span>
                       <span>{scheme.months}</span>
                     </div>
                   </div>
@@ -140,15 +141,15 @@ const ChitSchemes = () => {
 
                   <div className="features">
                     <div className="feature">
-                      <span className="feature-check">✓</span>
+                      <span className="feature-check"><FiCheck /></span>
                       <span className="feature-text">Transparent Process</span>
                     </div>
                     <div className="feature">
-                      <span className="feature-check">✓</span>
+                      <span className="feature-check"><FiCheck /></span>
                       <span className="feature-text">Secure Investment</span>
                     </div>
                     <div className="feature">
-                      <span className="feature-check">✓</span>
+                      <span className="feature-check"><FiCheck /></span>
                       <span className="feature-text">Easy Bidding</span>
                     </div>
                   </div>

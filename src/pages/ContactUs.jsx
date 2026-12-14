@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import '../components/ContactUs.css'
+import { FiMapPin, FiPhone, FiMail } from 'react-icons/fi'
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -44,7 +45,7 @@ const ContactUs = () => {
           <div className="contact-content">
             <div className="contact-info-section">
               <div className="contact-card">
-                <div className="contact-icon">📍</div>
+                <div className="contact-icon"><FiMapPin /></div>
                 <h3>Visit Us</h3>
                 <p>
                   <strong>MRJ Chits Pvt Ltd</strong><br />
@@ -62,7 +63,7 @@ const ContactUs = () => {
               </div>
 
               <div className="contact-card">
-                <div className="contact-icon">📞</div>
+                <div className="contact-icon"><FiPhone /></div>
                 <h3>Call Us</h3>
                 <p>
                   <a href="tel:08022215473">080 22215473</a><br />
@@ -73,7 +74,7 @@ const ContactUs = () => {
               </div>
 
               <div className="contact-card">
-                <div className="contact-icon">✉️</div>
+                <div className="contact-icon"><FiMail /></div>
                 <h3>Email Us</h3>
                 <p>
                   <a href="mailto:info@srishakambarichits.com">info@srishakambarichits.com</a>

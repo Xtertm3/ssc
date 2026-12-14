@@ -1,174 +1,132 @@
-import { useNavigate } from 'react-router-dom'
-import './Home.css'
+import { useNavigate, Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import { FiTrendingUp, FiShield, FiZap, FiUsers, FiArrowRight, FiLogIn, FiGrid, FiCreditCard, FiPhone, FiAward, FiFileText, FiCheckCircle } from 'react-icons/fi'
+
+const slides = [
+  { title: 'Invest Smart, Grow Faster', subtitle: 'Join thousands of satisfied customers who have built wealth through chit funds' },
+  { title: 'Secure Financial Growth', subtitle: 'Transparent, regulated, and trusted investment options for your future' },
+  { title: 'Build Your Tomorrow', subtitle: 'Start your wealth journey with Sri Shakambari Chits today' }
+]
+
+const features = [
+  { icon: FiTrendingUp, title: 'High Returns', text: 'Competitive interest rates with transparent calculations and guaranteed growth' },
+  { icon: FiShield, title: '100% Secure', text: 'RBI regulated with professional management and complete financial protection' },
+  { icon: FiZap, title: 'Quick Process', text: 'Simple documentation and fast fund allocation for your convenience' },
+  { icon: FiUsers, title: 'Expert Support', text: 'Dedicated team available to guide you through every investment step' }
+]
+
+const benefits = [
+  { icon: FiAward, title: 'Trusted Since 2000', text: 'Over two decades of proven track record with thousands of satisfied customers across the region' },
+  { icon: FiGrid, title: 'Flexible Schemes', text: 'Multiple investment options from ₹1 Lakh to ₹20 Lakh tailored to your financial goals' },
+  { icon: FiFileText, title: 'Fully Regulated', text: 'Complete compliance with RBI guidelines and transparent operations with zero hidden charges' },
+  { icon: FiUsers, title: 'Expert Team', text: 'Experienced directors with strong banking and finance backgrounds leading your investments' }
+]
+
+const services = [
+  { icon: FiLogIn, title: 'Sign in to your account', text: 'Dues, receipts and auctions', href: '/login', external: true },
+  { icon: FiGrid, title: 'Chit schemes', text: 'Values, months and monthly amounts', to: '/schemes' },
+  { icon: FiCreditCard, title: 'Payment options', text: 'NEFT, RTGS and cheque details', to: '/payments' },
+  { icon: FiPhone, title: 'Call the office', text: '080 22215473', href: 'tel:08022215473', external: true }
+]
 
 const Home = () => {
-  const [currentSlide, setCurrentSlide] = useState(0)
+  const [current, setCurrent] = useState(0)
   const navigate = useNavigate()
 
-  const slides = [
-    {
-      id: 1,
-      title: 'Invest Smart, Grow Faster',
-      subtitle: 'Join thousands of satisfied customers who have built wealth through chit funds',
-      icon: '💰',
-      gradient: 'gradient-1'
-    },
-    {
-      id: 2,
-      title: 'Secure Financial Growth',
-      subtitle: 'Transparent, regulated, and trusted investment options for your future',
-      icon: '🛡️',
-      gradient: 'gradient-2'
-    },
-    {
-      id: 3,
-      title: 'Build Your Tomorrow',
-      subtitle: 'Start your wealth journey with Sri Shakambari Chits today',
-      icon: '🎯',
-      gradient: 'gradient-3'
-    }
-  ]
-
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 6000)
-    return () => clearInterval(interval)
+    const t = setInterval(() => setCurrent((p) => (p + 1) % slides.length), 6000)
+    return () => clearInterval(t)
   }, [])
-
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length)
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
 
   return (
     <div className="home-page">
-      {/* Hero Slider */}
-      <div className={`hero-slider ${slides[currentSlide].gradient}`}>
-        <div className="hero-slides-container">
-          {slides.map((slide, index) => (
-            <div
-              key={slide.id}
-              className={`hero-slide ${index === currentSlide ? 'active' : ''}`}
-            >
-              <div className="slide-shapes">
-                <div className="shape shape-1"></div>
-                <div className="shape shape-2"></div>
-                <div className="shape shape-3"></div>
-              </div>
-              <div className="slide-content">
-                <div className="slide-icon">{slide.icon}</div>
-                <h1 className="hero-title">{slide.title}</h1>
-                <p className="hero-subtitle">{slide.subtitle}</p>
-                <button 
-                  className="btn-primary hero-btn"
-                  onClick={() => navigate('/schemes')}
-                >
-                  Explore Schemes
-                  <span className="btn-arrow">→</span>
-                </button>
-              </div>
+      <section className="hx-hero">
+        <div className="hx-glow hx-glow-1" />
+        <div className="hx-glow hx-glow-2" />
+        <div className="container hx-grid">
+          <div className="hx-copy">
+            <span className="hx-eyebrow"><FiCheckCircle /> Operates as per the Chit Funds Act, 1982</span>
+            <div className="hx-rotator" aria-live="polite">
+              {slides.map((s, i) => (
+                <div key={s.title} className={`hx-slide ${i === current ? 'on' : ''}`} aria-hidden={i !== current}>
+                  <h1>{s.title}</h1>
+                  <p>{s.subtitle}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+            <div className="hx-actions">
+              <button className="btn-primary" onClick={() => navigate('/schemes')}>Explore Schemes <FiArrowRight /></button>
+              <a className="btn-secondary" href="/login"><FiLogIn /> Member Login</a>
+            </div>
+            <div className="hx-dots">
+              {slides.map((s, i) => (
+                <button key={s.title} className={i === current ? 'on' : ''} onClick={() => setCurrent(i)} aria-label={`Show slide ${i + 1}`} />
+              ))}
+            </div>
+            <div className="hx-stats">
+              <div><b>6000+</b><span>Happy customers</span></div>
+              <div><b>25+</b><span>Years of trust</span></div>
+              <div><b>₹1L – ₹20L</b><span>Chit values</span></div>
+            </div>
+          </div>
 
-        {/* Slider Controls */}
-        <div className="slider-controls">
-          <button className="control-btn prev" onClick={prevSlide}>
-            <span>‹</span>
-          </button>
-          <div className="slider-indicators">
-            {slides.map((_, index) => (
-              <button
-                key={index}
-                className={`indicator ${index === currentSlide ? 'active' : ''}`}
-                onClick={() => setCurrentSlide(index)}
-              />
+          <aside className="hx-card">
+            <h2>Member services</h2>
+            <p>Everything you need, in one place.</p>
+            <ul>
+              {services.map(({ icon: Icon, title, text, to, href }) => {
+                const inner = (<><span className="ico"><Icon /></span><span className="tx"><b>{title}</b><small>{text}</small></span><FiArrowRight className="go" /></>)
+                return <li key={title}>{to ? <Link to={to}>{inner}</Link> : <a href={href}>{inner}</a>}</li>
+              })}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section className="hx-features">
+        <div className="container">
+          <div className="hx-feature-grid">
+            {features.map(({ icon: Icon, title, text }) => (
+              <div className="hx-feature" key={title}>
+                <span className="ico"><Icon /></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
             ))}
           </div>
-          <button className="control-btn next" onClick={nextSlide}>
-            <span>›</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Features Section */}
-      <section className="features-section">
-        <div className="container">
-          <div className="features-grid">
-            <div className="feature-box">
-              <div className="feature-icon">💎</div>
-              <h3>High Returns</h3>
-              <p>Competitive interest rates with transparent calculations and guaranteed growth</p>
-            </div>
-            <div className="feature-box">
-              <div className="feature-icon">🔐</div>
-              <h3>100% Secure</h3>
-              <p>RBI regulated with professional management and complete financial protection</p>
-            </div>
-            <div className="feature-box">
-              <div className="feature-icon">⚡</div>
-              <h3>Quick Process</h3>
-              <p>Simple documentation and fast fund allocation for your convenience</p>
-            </div>
-            <div className="feature-box">
-              <div className="feature-icon">👥</div>
-              <h3>Expert Support</h3>
-              <p>Dedicated team available to guide you through every investment step</p>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="why-choose-us">
+      <section className="hx-why">
         <div className="container">
+          <span className="eyebrow">Why us</span>
           <h2 className="section-title">Why Choose Sri Shakambari Chits?</h2>
-          <p className="section-subtitle">25+ Years of Trust & Excellence in Chit Funds</p>
-          
-          <div className="benefits-grid">
-            <div className="benefit-card">
-              <div className="benefit-number">01</div>
-              <h3>Trusted Since 2000</h3>
-              <p>Over two decades of proven track record with thousands of satisfied customers across the region</p>
-            </div>
-            <div className="benefit-card">
-              <div className="benefit-number">02</div>
-              <h3>Flexible Schemes</h3>
-              <p>Multiple investment options from ₹1 Lakh to ₹20 Lakh tailored to your financial goals</p>
-            </div>
-            <div className="benefit-card">
-              <div className="benefit-number">03</div>
-              <h3>Fully Regulated</h3>
-              <p>Complete compliance with RBI guidelines and transparent operations with zero hidden charges</p>
-            </div>
-            <div className="benefit-card">
-              <div className="benefit-number">04</div>
-              <h3>Expert Team</h3>
-              <p>Experienced directors with strong banking and finance backgrounds leading your investments</p>
-            </div>
+          <p className="section-subtitle">25+ Years of Trust &amp; Excellence in Chit Funds</p>
+          <div className="hx-benefits">
+            {benefits.map(({ icon: Icon, title, text }, i) => (
+              <div className="hx-benefit" key={title}>
+                <span className="ico"><Icon /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+                <span className="num">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="home-cta">
+      <section className="hx-cta">
         <div className="container">
-          <div className="cta-box">
-            <h2>Ready to Start Your Wealth Journey?</h2>
-            <p>Join our community of successful investors building a secure financial future</p>
-            <div className="cta-buttons">
-              <button 
-                className="btn-primary"
-                onClick={() => navigate('/schemes')}
-              >
-                View Investment Schemes
-              </button>
-              <button 
-                className="btn-secondary"
-                onClick={() => navigate('/contact')}
-              >
-                Contact Us Today
-              </button>
+          <div className="hx-cta-box">
+            <div>
+              <h2>Ready to Start Your Wealth Journey?</h2>
+              <p>Join our community of successful investors building a secure financial future</p>
+            </div>
+            <div className="hx-cta-actions">
+              <button className="btn-light" onClick={() => navigate('/schemes')}>View Investment Schemes</button>
+              <button className="btn-ghost" onClick={() => navigate('/contact')}>Contact Us Today</button>
             </div>
           </div>
         </div>
@@ -178,4 +136,3 @@ const Home = () => {
 }
 
 export default Home
-

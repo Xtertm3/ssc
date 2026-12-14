@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import './Footer.css'
+import { FiMapPin, FiPhone, FiMail, FiCheck } from 'react-icons/fi'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -16,8 +17,8 @@ const Footer = () => {
                 Your trusted partner in chit fund investments since 2005. Building relationships, securing futures.
               </p>
               <div className="footer-trust">
-                <span className="trust-badge">✓ Registered Entity</span>
-                <span className="trust-badge">✓ 6000+ Happy Customers</span>
+                <span className="trust-badge"><FiCheck /> Registered Entity</span>
+                <span className="trust-badge"><FiCheck /> 6000+ Happy Customers</span>
               </div>
             </div>
 
@@ -46,17 +47,17 @@ const Footer = () => {
               <h4>Contact Info</h4>
               <div className="footer-contact">
                 <p>
-                  <span className="contact-icon">📍</span>
+                  <span className="contact-icon"><FiMapPin /></span>
                   75, Banashankari Market,<br />
                   Avenue Road, Bengaluru - 560002
                 </p>
                 <p>
-                  <span className="contact-icon">📞</span>
+                  <span className="contact-icon"><FiPhone /></span>
                   <a href="tel:08022215473">080 22215473</a><br />
                   <a href="tel:+919448168227">+91 9448168227</a>
                 </p>
                 <p>
-                  <span className="contact-icon">✉️</span>
+                  <span className="contact-icon"><FiMail /></span>
                   <a href="mailto:info@srishakambarichits.com">info@srishakambarichits.com</a>
                 </p>
               </div>

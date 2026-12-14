@@ -1,4 +1,5 @@
 import '../components/Testimonials.css'
+import { FaStar } from 'react-icons/fa'
 
 const Testimonials = () => {
   const testimonials = [
@@ -46,11 +47,11 @@ const Testimonials = () => {
                   </div>
                 </div>
                 <div className="rating">
-                  <span>⭐</span>
-                  <span>⭐</span>
-                  <span>⭐</span>
-                  <span>⭐</span>
-                  <span>⭐</span>
+                  <FaStar />
+                  <FaStar />
+                  <FaStar />
+                  <FaStar />
+                  <FaStar />
                 </div>
               </div>
             ))}

@@ -1,4 +1,5 @@
 import '../components/RecentPosts.css'
+import { FiFileText } from 'react-icons/fi'
 
 const RecentPosts = () => {
   const posts = [
@@ -40,7 +41,7 @@ const RecentPosts = () => {
           <div className="posts-grid">
             {posts.map((post) => (
               <div key={post.id} className="post-card">
-                <div className="post-icon">📄</div>
+                <div className="post-icon"><FiFileText /></div>
                 <h3 className="post-title">{post.title}</h3>
                 <p className="post-excerpt">{post.excerpt}</p>
                 <a href={post.link} className="post-link">

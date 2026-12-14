@@ -1,4 +1,5 @@
 import '../components/Payments.css'
+import { FiCreditCard, FiEdit3 } from 'react-icons/fi'
 
 const Payments = () => {
   return (
@@ -12,7 +13,7 @@ const Payments = () => {
 
           <div className="payment-methods">
             <div className="payment-card">
-              <div className="payment-icon">🏦</div>
+              <div className="payment-icon"><FiCreditCard /></div>
               <h3>NEFT and RTGS</h3>
               <div className="payment-details">
                 <div className="detail-row">
@@ -39,7 +40,7 @@ const Payments = () => {
             </div>
 
             <div className="payment-card">
-              <div className="payment-icon">📝</div>
+              <div className="payment-icon"><FiEdit3 /></div>
               <h3>Cheque Payments</h3>
               <div className="payment-details">
                 <p className="cheque-info">
