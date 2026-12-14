@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import './Navbar.css'
 
-const LOGIN_URL = 'https://chits-software.vercel.app/login?co=shakambari'
+const LOGIN_URL = '/login'
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)

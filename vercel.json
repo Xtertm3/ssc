@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/login", "destination": "https://chits-software.vercel.app/apps/login.html" },
+    { "source": "/apps/:path*", "destination": "https://chits-software.vercel.app/apps/:path*" },
+    { "source": "/api/:path*", "destination": "https://chit-master-api.chit-master-api.workers.dev/api/:path*" },
+    { "source": "/((?!api/|apps/|assets/|login).*)", "destination": "/index.html" }
+  ]
+}
