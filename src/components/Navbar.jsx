@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import './Navbar.css'
 
+const LOGIN_URL = 'https://chits-software.vercel.app/login?co=shakambari'
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -57,6 +59,10 @@ const Navbar = () => {
               </Link>
             </li>
           ))}
+          <li>
+            {/* Sign-in for owner, staff and members: the Chit Master Pro login of Sri Shakambari */}
+            <a href={LOGIN_URL} className="navbar-login">Login</a>
+          </li>
         </ul>
       </div>
     </nav>

@@ -75,6 +75,18 @@
   font-weight: 600;
 }
 
+.navbar-menu li a.navbar-login {
+  color: var(--white);
+  background: var(--accent-red);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.navbar-menu li a.navbar-login:hover {
+  color: var(--white);
+  background: var(--primary-orange);
+}
+
 .mobile-menu-btn {
   display: none;
   flex-direction: column;
